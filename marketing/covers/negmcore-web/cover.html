@@ -1,10 +1,12 @@
 <!doctype html>
 <!--
-  NEGM CORE website — isometric screens grid cover (Dribbble 1600 × 1200).
-  Brand: src/styles/tokens.css on the site branch — black/white worlds, iron
-  greys, signal green ≤ 8 %, Barlow Condensed caps, radius 0, 1 px hairlines.
-  Screens: shots.json → node ../../kit/capture.cjs shots.json
-  Render:  node ../../kit/render.cjs cover.html
+  NEGM CORE (premium WebGL site) — isometric screens grid cover (Dribbble 1600 × 1200).
+  Brand, from the site's own tokens: black #050505, lime #8fd46f / #a6f07f, off-white #e9e9e4,
+  Archivo at 125 % width for display, JetBrains Mono for labels, Alexandria for Arabic.
+  Screens: the site's screenshot sweep. 12 sections in English and in Arabic (RTL) on a laptop,
+  plus 12 on a phone, cut out of the sweep sheets by slice.py. Membership is the site's one
+  light section, so it plays the light twin on the board.
+  Render: node ../../kit/render.cjs cover.html
 -->
 <html lang="en">
   <head>
@@ -13,146 +15,185 @@
     <link rel="stylesheet" href="../../kit/isometric.css" />
     <style>
       @font-face {
-        font-family: "Barlow Condensed";
-        font-weight: 800;
-        src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+        font-family: "Archivo";
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2");
       }
       @font-face {
-        font-family: "Barlow";
+        font-family: "Alexandria";
+        font-weight: 100 900;
+        src: url("fonts/alexandria-arabic-wght-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
         font-weight: 400;
-        src: url("fonts/barlow-latin-400-normal.woff2") format("woff2");
+        src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
       }
       @font-face {
-        font-family: "Barlow";
-        font-weight: 600;
-        src: url("fonts/barlow-latin-600-normal.woff2") format("woff2");
+        font-family: "JetBrains Mono";
+        font-weight: 500;
+        src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
       }
 
       :root {
-        --void: #000;
-        --flare: #fff;
-        --iron-950: #0b0e0c;
-        --iron-900: #191b19;
-        --iron-500: #8a8d8a;
-        --iron-200: #e5e9e6;
-        --signal: #9bf89f;
-        --core: #34da56;
+        --black: #050505;
+        --ink: #0d0f0d;
+        --lime: #8fd46f;
+        --lime-bright: #a6f07f;
+        --offwhite: #e9e9e4;
+        --white: #f4f4ef;
+        --lime-on-light: #3b5932;
 
-        --stage: var(--iron-950);
-        --glow: rgba(52, 218, 86, 0.07);
+        --stage: #080908;
+        --glow: rgba(143, 212, 111, 0.1);
         --rot: -24deg;
-        --gap: 36px;
-        --radius: 0px; /* brand: radius 0 everywhere */
-        --hair: 1px; /* brand: hairlines are the only ornament */
-        --card-line: rgba(229, 233, 230, 0.16);
-        --card-light: var(--flare);
-        --card-dark: var(--void);
-        --shadow: 0 40px 70px rgba(0, 0, 0, 0.55);
-        --zoom: 0.6;
-        --shift-x: 125px;
-        --shift-y: -30px;
-        --board-h: 3024px;
+        --gap: 34px;
+        --radius: 10px;
+        --hair: 1px;
+        --card-line: rgba(233, 233, 228, 0.12);
+        --card-light: var(--offwhite);
+        --card-dark: var(--black);
+        --shadow: 0 40px 70px rgba(0, 0, 0, 0.6);
+        --zoom: 0.62;
+        --shift-x: 320px;
+        --shift-y: 0px;
+        --board-h: 3000px;
+      }
+
+      /* Sweep phone captures are shorter than a full iPhone screen: pin them to the top and
+         let the site's own black (or the membership page's off-white) fill the rest. */
+      .phone .screen img.below-status {
+        height: auto;
+      }
+      .phone.light-page .screen {
+        background: #ebebe8;
       }
 
       .brand {
         height: 100%;
-        padding: 40px 44px;
+        padding: 30px 36px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        color: var(--flare);
-        font-family: "Barlow", sans-serif;
+        color: var(--white);
+        background:
+          radial-gradient(ellipse 60% 90% at 88% 50%, rgba(143, 212, 111, 0.16), transparent 65%),
+          var(--black);
       }
-      .brand .mark {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font: 600 13px/1 "Barlow", sans-serif;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-      }
-      .brand .wordmark {
-        font: 800 128px/0.9 "Barlow Condensed", sans-serif;
-        letter-spacing: -0.01em;
-        text-transform: uppercase;
-      }
-      .brand p {
-        max-width: 34ch;
-        font-size: 17px;
-        line-height: 1.6;
-        color: var(--iron-200);
-      }
+      .brand .top,
       .brand .row {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
-        border-top: 1px solid rgba(229, 233, 230, 0.2);
-        padding-top: 16px;
-        font: 600 12px/1 "Barlow", sans-serif;
+        align-items: center;
+        font: 500 11px/1 "JetBrains Mono", monospace;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--iron-500);
+        color: rgba(233, 233, 228, 0.55);
+      }
+      .brand .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font: 800 13px/1 "Archivo", sans-serif;
+        font-stretch: 125%;
+        letter-spacing: 0.08em;
+        color: var(--white);
+      }
+      .brand .logo i {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1.5px solid var(--white);
+        border-radius: 50%;
+        font: 800 12px/1 "Archivo", sans-serif;
+        font-style: normal;
+      }
+      .brand .logo span {
+        font-weight: 400;
+        color: rgba(233, 233, 228, 0.55);
+      }
+      .brand .wordmark {
+        font: 800 84px/0.9 "Archivo", sans-serif;
+        font-stretch: 125%;
+        letter-spacing: -0.01em;
+      }
+      .brand .tag {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin-top: 12px;
+        font: 800 20px/1 "Archivo", sans-serif;
+        font-stretch: 100%;
+        letter-spacing: 0.02em;
+      }
+      .brand .tag b {
+        color: var(--lime);
+      }
+      .brand .tag span {
+        font: 600 18px/1 "Alexandria", sans-serif;
+        color: var(--offwhite);
       }
       .brand .live {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: var(--signal);
+        color: var(--lime-bright);
       }
       .brand .live::before {
         content: "";
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
-        background: var(--signal);
-        box-shadow: 0 0 12px var(--core);
+        background: var(--lime-bright);
+        box-shadow: 0 0 10px var(--lime);
       }
 
       .system {
         height: 100%;
-        padding: 36px 40px;
+        padding: 24px 28px;
         display: grid;
         grid-template-rows: auto 1fr auto;
-        gap: 22px;
-        color: var(--void);
-        font-family: "Barlow", sans-serif;
+        gap: 14px;
+        color: var(--black);
       }
       .system .label {
-        font: 600 12px/1 "Barlow", sans-serif;
+        font: 500 11px/1 "JetBrains Mono", monospace;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: var(--iron-500);
+        color: #5c5f5a;
       }
       .system .swatches {
         align-self: center;
         display: grid;
         grid-template-columns: repeat(7, 1fr);
-        border: 1px solid var(--iron-200);
+        border: 1px solid #cfcfca;
       }
       .system .swatches i {
-        height: 70px;
-        border-right: 1px solid var(--iron-200);
+        height: 52px;
+        border-right: 1px solid #cfcfca;
       }
       .system .type {
         display: flex;
         align-items: flex-end;
-        gap: 28px;
-        border-top: 1px solid var(--iron-200);
-        padding-top: 18px;
+        gap: 18px;
+        border-top: 1px solid #cfcfca;
+        padding-top: 12px;
       }
       .system .aa {
-        font: 800 112px/0.8 "Barlow Condensed", sans-serif;
+        font: 800 64px/0.8 "Archivo", sans-serif;
+        font-stretch: 125%;
+      }
+      .system .ar {
+        font: 700 52px/0.8 "Alexandria", sans-serif;
+        color: var(--lime-on-light);
       }
       .system .spec {
-        font-size: 15px;
-        line-height: 1.7;
-        color: #2c2f2c;
-      }
-      .system .spec b {
-        font: 800 22px/1.2 "Barlow Condensed", sans-serif;
-        letter-spacing: 0.02em;
+        font: 400 11px/1.6 "JetBrains Mono", monospace;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--void);
+        color: #3c3f3b;
       }
     </style>
   </head>
@@ -161,97 +202,77 @@
 
     <script src="../../kit/isometric.js"></script>
     <script>
-      const RING =
-        '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5">' +
-        '<circle cx="11" cy="11" r="9.5"/><circle cx="11" cy="11" r="5"/><circle cx="11" cy="11" r="1.4" fill="currentColor"/></svg>';
-
       const brand = `
         <div class="brand">
-          <div class="mark">${RING} Negm Core</div>
+          <div class="top"><span class="logo"><i>N</i>NEGM <span>| CORE</span></span><span>Case study · 2026</span></div>
           <div>
-            <div class="wordmark">Negm<br>Core</div>
+            <div class="wordmark">NEGM CORE</div>
+            <div class="tag"><b>TRAIN DIFFERENT.</b><span>تمرّن بشكل مختلف</span></div>
           </div>
-          <p>Iron was born in the heart of a star. Here, you carry it.</p>
-          <div class="row"><span>Immersive 3D gym website</span><span class="live">Live WebGL</span></div>
+          <div class="row"><span>Scroll-driven WebGL · EN / AR</span><span class="live">Live 3D</span></div>
         </div>`;
 
       const system = `
         <div class="system">
-          <div class="label">Design system — tokens.css</div>
+          <div class="label">Design system — tokens</div>
           <div class="swatches">
-            <i style="background:#000"></i><i style="background:#191b19"></i><i style="background:#454946"></i>
-            <i style="background:#8a8d8a"></i><i style="background:#e5e9e6"></i><i style="background:#9bf89f"></i>
-            <i style="background:#34da56;border-right:0"></i>
+            <i style="background:#050505"></i><i style="background:#0d0f0d"></i><i style="background:#1d201d"></i>
+            <i style="background:#e9e9e4"></i><i style="background:#3b5932"></i><i style="background:#8fd46f"></i>
+            <i style="background:#a6f07f;border-right:0"></i>
           </div>
           <div class="type">
             <div class="aa">Aa</div>
-            <div class="spec"><b>Barlow Condensed 800</b><br>Mass, numerals, caps only<br>Barlow 400 · reading · 1.7 lh · radius 0</div>
+            <div class="ar">أب</div>
+            <div class="spec">Archivo 125 · display<br>JetBrains Mono · labels<br>Alexandria · Arabic</div>
           </div>
         </div>`;
 
-      const D = (name, theme, extra = {}) => ({ type: "screen", src: `screens/${name}.jpg`, w: 640, h: 400, theme, ...extra });
-      const M = (name, finish) => ({ type: "phone", src: `screens/${name}.jpg`, w: 214, finish });
+      const SECTIONS = ["hero", "core-1", "core-4", "core-6", "core-8", "performance",
+        "training", "machine", "experience", "schedule", "membership", "final"];
+      // The English laptop sweep caught the footer instead of the membership plans: leave it out.
+      const EN = SECTIONS.filter((s) => s !== "membership");
+      const AR = SECTIONS;
+      const PH = SECTIONS;
+
+      const LIGHT = "membership";
+      const D = (lang, s, w = 600, h = 281) =>
+        ({ type: "screen", src: `screens/${lang}-laptop-${s}.png`, w, h, theme: s === LIGHT ? "light" : "dark" });
+      const B = (lang, s) => D(lang, s, 720, 337);
       const MIDNIGHT = "#1d1f24";
       const STARLIGHT = "#e9e4dc";
+      const P = (s, finish) => ({
+        type: "phone", src: `screens/en-phone-${s}.png`, w: 214, finish,
+        status: s === LIGHT ? "#ebebe8" : "#050505", cls: s === LIGHT ? "light-page" : undefined,
+      });
+      const HTML = (html, theme, w, h) => ({ type: "html", html, w, h, theme });
 
-      // Detail crops: zoomed into one moment of a chapter, like the source's cut-out cards.
-      const Z = (name, theme, pos, zoom, w = 400, h = 400) => ({ type: "screen", src: `screens/${name}.jpg`, w, h, theme, pos, zoom });
+      // Column c shows list[(phase + j) % n]; phases keep the same screen out of neighbouring slots.
+      const run = (list, phase, n, make) => Array.from({ length: n }, (_, j) => make(list[(phase + j) % list.length]));
+      const desk = (lang, phase, n = 10) => run(lang === "en" ? EN : AR, phase, n, (s) => D(lang, s));
+      const phones = (phase, finish, n = 9) => run(PH, phase, n, (s) => P(s, finish));
 
-      // Every column runs past the top and bottom edge: the rotation lifts the right side and
-      // drops the left, so short columns would leave bare corners.
+      // Centre column: the hero and the brand card sit in the middle of the canvas.
+      const centre = [B("en", "core-1"), B("en", "core-6"), B("ar", "performance"), B("en", "hero"),
+        HTML(brand, "dark", 720, 337), B("ar", "membership"), B("en", "machine"), B("ar", "final"),
+        B("en", "training"), B("ar", "core-4")];
+      // Left of centre: English sections the centre column does not already show near the middle.
+      const left = ["core-1", "core-6", "core-4", "performance", "experience", "schedule", "final", "core-8",
+        "training", "core-4"].map((s) => D("en", s));
+      // Right of centre: Arabic sections, no second light membership card, and the tokens card.
+      const right = ["schedule", "training", "final", "core-8", "core-1", null, "experience", "core-6",
+        "machine", "core-4", "hero"].map((s) => (s ? D("ar", s) : HTML(system, "light", 600, 281)));
+
       buildBoard({
         columns: [
-          {
-            offset: -770,
-            cards: [D("d-ignite-85", "light"), D("d-join-60", "dark"), D("d-orbit-75", "light"), D("d-mass-55", "dark"),
-              Z("d-gravity-55", "dark", "42% 82%", 2.1, 640, 400), D("d-programs-70", "light"), D("d-hero-50", "dark")],
-          },
-          {
-            offset: -1100,
-            cards: [M("m-mass-55", MIDNIGHT), M("m-programs-50", STARLIGHT), M("m-join-60", MIDNIGHT), M("m-hero-50", MIDNIGHT),
-              M("m-orbit-50", STARLIGHT), M("m-mass-55", MIDNIGHT), M("m-ignite-85", STARLIGHT)],
-          },
-          {
-            offset: -440,
-            cards: [D("d-gravity-55", "dark"), D("d-programs-30", "light"), D("d-ignite-85", "light"), D("d-join-60", "dark"),
-              D("d-orbit-35", "light"), D("d-mass-55", "dark")],
-          },
-          {
-            offset: -690,
-            cards: [
-              D("d-orbit-35", "light", { w: 800, h: 500 }),
-              D("d-hero-50", "dark", { w: 800, h: 500 }),
-              Z("d-ignite-30", "dark", "58% 48%", 1.9, 800, 500),
-              { type: "html", html: brand, w: 800, h: 500, theme: "dark" },
-              D("d-gravity-55", "dark", { w: 800, h: 500 }),
-              D("d-programs-30", "light", { w: 800, h: 500 }),
-              D("d-join-60", "dark", { w: 800, h: 500 }),
-            ],
-          },
-          {
-            offset: -400,
-            cards: [D("d-join-60", "dark"), D("d-orbit-75", "light"), Z("d-mass-55", "dark", "18% 72%", 2.2, 640, 400),
-              { type: "html", html: system, w: 640, h: 400, theme: "light" }, D("d-ignite-85", "light"), D("d-mass-55", "dark"),
-              D("d-programs-70", "light"), D("d-join-60", "dark"), D("d-orbit-35", "light"), D("d-gravity-55", "dark")],
-          },
-          {
-            offset: -740,
-            cards: [M("m-mass-55", MIDNIGHT), M("m-programs-50", STARLIGHT), M("m-gravity-55", MIDNIGHT), M("m-ignite-85", STARLIGHT),
-              M("m-hero-50", MIDNIGHT), M("m-orbit-50", STARLIGHT), M("m-join-60", MIDNIGHT), M("m-gravity-55", MIDNIGHT),
-              M("m-programs-50", STARLIGHT), M("m-ignite-85", STARLIGHT), M("m-mass-55", MIDNIGHT), M("m-orbit-50", STARLIGHT)],
-          },
-          {
-            offset: -480,
-            cards: [D("d-ignite-85", "light"), D("d-join-60", "dark"), D("d-orbit-35", "light"), D("d-mass-55", "dark"),
-              D("d-programs-70", "light"), D("d-gravity-55", "dark"), D("d-orbit-75", "light"), D("d-join-60", "dark"),
-              D("d-ignite-85", "light"), D("d-mass-55", "dark"), D("d-programs-30", "light"), D("d-gravity-55", "dark")],
-          },
-          {
-            offset: -820,
-            cards: [M("m-orbit-50", STARLIGHT), M("m-join-60", MIDNIGHT), M("m-ignite-85", STARLIGHT), M("m-mass-55", MIDNIGHT),
-              M("m-programs-50", STARLIGHT), M("m-hero-50", MIDNIGHT), M("m-gravity-55", MIDNIGHT), M("m-orbit-50", STARLIGHT),
-              M("m-mass-55", MIDNIGHT), M("m-ignite-85", STARLIGHT), M("m-join-60", MIDNIGHT)],
-          },
+          { offset: -700, cards: desk("ar", 0) },
+          { offset: -950, cards: phones(0, MIDNIGHT) },
+          { offset: -520, cards: left },
+          { offset: -245, cards: centre },
+          { offset: -430, cards: right },
+          { offset: -880, cards: phones(4, STARLIGHT) },
+          { offset: -600, cards: desk("en", 7) },
+          { offset: -1000, cards: phones(8, MIDNIGHT) },
+          { offset: -560, cards: desk("ar", 9) },
         ],
       });
     </script>
