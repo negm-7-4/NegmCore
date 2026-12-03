@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+  NEGM CORE app — isometric phones board (recipe variant B, Dribbble 1600 × 1200).
+  Device: iPhone 13 / 14 (6.1″, notch), Midnight + Starlight finishes.
+  Palette from the app itself: warm off-white #f6f5f2 screens, near-black #09090b dark
+  theme, one orange → red CTA gradient (#fd8f3f → #f34256). The stage is a warm black
+  so that gradient is the only colour on the canvas.
+  Screens: app screenshots in source/ (390 pt wide) cut into 390 × 797 views by crop.py —
+  the frame paints the status bar above them.
+  Render:  node ../../kit/render.cjs cover.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NEGM CORE — App cover</title>
+    <link rel="stylesheet" href="../../kit/isometric.css" />
+    <style>
+      @font-face {
+        font-family: "Barlow";
+        font-weight: 600;
+        src: url("fonts/barlow-latin-600-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        font-weight: 800;
+        src: url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --cta-a: #fd8f3f;
+        --cta-b: #f34256;
+
+        --stage: #0d0a0a;
+        --glow: rgba(243, 90, 70, 0.2);
+        --rot: -24deg;
+        --gap: 46px;
+        --shadow: 0 46px 80px rgba(0, 0, 0, 0.6);
+        --zoom: 0.6;
+        --shift-x: 0px;
+        --shift-y: 0px;
+        --board-h: 2600px;
+      }
+
+      /* One phone 1.15× larger, lit from behind by the app's own CTA gradient. */
+      .phone.hero {
+        box-shadow:
+          0 0 0 calc(var(--pw) * 0.012) var(--finish),
+          0 0 0 calc(var(--pw) * 0.018) rgba(0, 0, 0, 0.55),
+          0 0 220px 40px rgba(243, 66, 86, 0.32),
+          0 0 90px 10px rgba(253, 143, 63, 0.28),
+          var(--shadow);
+      }
+
+      /* Unrotated overlay: app icon + name, top-left. */
+      .badge {
+        position: absolute;
+        top: 44px;
+        left: 48px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 24px 14px 14px;
+        border-radius: 22px;
+        background: rgba(13, 10, 10, 0.72);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.08),
+          0 20px 40px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(18px);
+        color: #f6f5f2;
+        font-family: "Barlow", sans-serif;
+      }
+      .badge .icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--cta-a), var(--cta-b));
+        color: #fff;
+      }
+      .badge .name {
+        font: 800 30px/1 "Barlow Condensed", sans-serif;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+      }
+      .badge .meta {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(246, 245, 242, 0.62);
+      }
+    </style>
+  </head>
+  <body data-width="1600" data-height="1200">
+    <div class="stage">
+      <div class="board"></div>
+      <div class="badge">
+        <div class="icon">
+          <svg width="30" height="30" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="11" cy="11" r="9.5" /><circle cx="11" cy="11" r="5" /><circle cx="11" cy="11" r="1.4" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="name">Negm Core</div>
+          <div class="meta">Coach &amp; trainee app · iOS · AR / EN</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../kit/isometric.js"></script>
+    <script>
+      const MIDNIGHT = "#1d1f24";
+      const STARLIGHT = "#e9e4dc";
+      const LIGHT_BAR = "#f6f5f2";
+      const DARK_BAR = "#09090b";
+
+      // 10 views; the 3 dark-theme ones are spread out so they land apart on the board.
+      const VIEWS = [
+        "today-top", "workout-ar", "coach-bottom", "today-ar-top", "today-dark-top",
+        "coach-top", "today-bottom", "workout", "today-dark-bottom", "today-ar-bottom",
+      ];
+      const DARK = new Set(["workout-ar", "today-dark-top", "today-dark-bottom"]);
+      const PHONE_W = 280;
+
+      const phone = (view, finish, extra = {}) => ({
+        type: "phone",
+        src: `screens/${view}.jpg`,
+        w: PHONE_W,
+        finish,
+        status: DARK.has(view) ? DARK_BAR : LIGHT_BAR,
+        ...extra,
+      });
+
+      // Column i, row j shows VIEWS[(3i + j) % 10]: neighbours are 3 rows out of phase, so the
+      // same screen never sits side by side. Masonry offsets ≈ ±25 % of a phone's height.
+      const OFFSETS = [-880, -1040, -760, -980, -820, -1060, -900, -1010, -780, -960, -860];
+      const HERO_COL = 5;
+      const HERO_ROW = 3; // lands on the canvas centre with these offsets
+
+      const columns = OFFSETS.map((offset, i) => {
+        const finish = i % 2 ? STARLIGHT : MIDNIGHT;
+        const cards = Array.from({ length: 6 }, (_, j) => phone(VIEWS[(3 * i + j) % VIEWS.length], finish));
+        return { offset, cards };
+      });
+      // Hero: the trainee's Today screen — next workout + the gradient CTA.
+      columns[HERO_COL].cards[HERO_ROW] = phone("today-top", MIDNIGHT, { w: Math.round(PHONE_W * 1.15), cls: "hero" });
+
+      buildBoard({ columns });
+    </script>
+  </body>
+</html>

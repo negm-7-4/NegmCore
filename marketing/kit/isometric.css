@@ -1,0 +1,141 @@
+/*
+ * Isometric screens grid — shared layout for rotated, edge-to-edge cover boards.
+ * Recipe: NEOM repo docs/design/isometric-screens-grid-recipe.md.
+ *
+ * A cover page sets the brand tokens below on :root, then calls buildBoard()
+ * (isometric.js) with its columns. Nothing here carries colour of its own.
+ */
+:root {
+  --w: 1600px;
+  --h: 1200px;
+  --stage: #21232c;
+  --rot: -24deg;
+  --tilt: 0deg; /* optional rotateX for depth; keep ≤ 20deg so text stays legible */
+  --gap: 40px;
+  --radius: 24px;
+  --hair: 0px;
+  --card-line: transparent;
+  --card-light: #f4f4f7;
+  --card-dark: #16171d;
+  --shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  --glow: transparent;
+  --zoom: 1; /* scales the whole board (cards, type, gaps) without re-tuning sizes */
+  /* Fixed board height = fixed vertical anchor. With "auto" the tallest column sets the
+     height, so lengthening one column re-centres the whole board and bares an edge. */
+  --board-h: auto;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.stage {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 45% at 50% 50%, var(--glow), transparent 70%),
+    var(--stage);
+}
+
+.board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  height: var(--board-h);
+  zoom: var(--zoom);
+  transform: translate(-50%, -50%) perspective(3200px) rotateX(var(--tilt)) rotate(var(--rot))
+    translate(var(--shift-x, 0px), var(--shift-y, 0px));
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* a wider hero card stays on the column's axis */
+  gap: var(--gap);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 var(--hair) var(--card-line),
+    var(--shadow);
+}
+.card.light {
+  background: var(--card-light);
+}
+.card.dark {
+  background: var(--card-dark);
+}
+.card > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* iPhone 13 / 14 (6.1″, notch). Body 71.5 × 146.7 mm → h = 2.052 w; screen 390 × 844 pt. */
+.phone {
+  position: relative;
+  flex: none;
+  width: var(--pw, 240px);
+  height: calc(var(--pw, 240px) * 2.052);
+  padding: calc(var(--pw, 240px) * 0.045);
+  border-radius: calc(var(--pw, 240px) * 0.165);
+  background: #050505;
+  box-shadow:
+    0 0 0 calc(var(--pw, 240px) * 0.012) var(--finish, #1d1f24),
+    0 0 0 calc(var(--pw, 240px) * 0.018) rgba(0, 0, 0, 0.55),
+    var(--shadow);
+}
+.phone .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--pw, 240px) * 0.125);
+  background: #000;
+}
+.phone .screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.phone .notch {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 41.5%;
+  height: 4.1%;
+  transform: translateX(-50%);
+  border-radius: 0 0 calc(var(--pw, 240px) * 0.055) calc(var(--pw, 240px) * 0.055);
+  background: #050505;
+}
+.phone .status {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 5.6%;
+}
+.phone .screen img.below-status {
+  position: absolute;
+  top: 5.6%;
+  height: 94.4%;
+}

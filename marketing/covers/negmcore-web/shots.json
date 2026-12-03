@@ -1,0 +1,207 @@
+{
+  "baseUrl": "http://localhost:4174",
+  "outDir": "screens",
+  "shots": [
+    {
+      "name": "d-hero-50",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='hero');return window.__qa.seek(c.start+(c.end-c.start)*0.5)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-mass-55",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='mass');return window.__qa.seek(c.start+(c.end-c.start)*0.55)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-ignite-30",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='ignite');return window.__qa.seek(c.start+(c.end-c.start)*0.3)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-ignite-85",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='ignite');return window.__qa.seek(c.start+(c.end-c.start)*0.85)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-programs-30",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='programs');return window.__qa.seek(c.start+(c.end-c.start)*0.3)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-programs-70",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='programs');return window.__qa.seek(c.start+(c.end-c.start)*0.7)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-orbit-35",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='orbit');return window.__qa.seek(c.start+(c.end-c.start)*0.35)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-orbit-75",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='orbit');return window.__qa.seek(c.start+(c.end-c.start)*0.75)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-gravity-55",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='gravity');return window.__qa.seek(c.start+(c.end-c.start)*0.55)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "d-join-60",
+      "path": "/#qa",
+      "viewport": [
+        1440,
+        900
+      ],
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='join');return window.__qa.seek(c.start+(c.end-c.start)*0.6)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-hero-50",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='hero');return window.__qa.seek(c.start+(c.end-c.start)*0.5)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-mass-55",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='mass');return window.__qa.seek(c.start+(c.end-c.start)*0.55)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-ignite-85",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='ignite');return window.__qa.seek(c.start+(c.end-c.start)*0.85)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-programs-50",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='programs');return window.__qa.seek(c.start+(c.end-c.start)*0.5)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-orbit-50",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='orbit');return window.__qa.seek(c.start+(c.end-c.start)*0.5)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-gravity-55",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='gravity');return window.__qa.seek(c.start+(c.end-c.start)*0.55)})",
+      "waitMs": 1800
+    },
+    {
+      "name": "m-join-60",
+      "path": "/#qa",
+      "viewport": [
+        390,
+        844
+      ],
+      "scale": 2,
+      "mobile": true,
+      "bootMs": 4000,
+      "run": "window.__qa.ready.then(()=>{const c=window.__qa.chapters.find(c=>c.id==='join');return window.__qa.seek(c.start+(c.end-c.start)*0.6)})",
+      "waitMs": 1800
+    }
+  ]
+}
